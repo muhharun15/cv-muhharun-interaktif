@@ -3,7 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity WebGL Player | Portfolio_WebGL</title>
+    <meta name="description" content="Muhamad Harun — Unity Developer. Interactive 3D CV: AR, VR, WebGL, and technical simulations since 2017. Based in Batam, Indonesia.">
+    <meta property="og:title" content="Muhamad Harun — Unity Developer · Interactive 3D CV">
+    <meta property="og:description" content="Jelajahi kantor 3D dan lihat demo AR/VR serta simulasi teknis yang saya bangun dengan Unity.">
+    <meta property="og:type" content="website">
+    <title>Muhamad Harun — Unity Developer · Interactive 3D CV</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
     <style>
@@ -33,13 +37,23 @@
       #unity-footer {
         display: none;
       }
-    </style>
+    #cv-loading-brand{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;color:#fff;margin-bottom:28px}
+        #cv-loading-brand .cv-name{font-size:40px;font-weight:700;letter-spacing:.5px}
+        #cv-loading-brand .cv-role{font-size:19px;color:#22D3EE;margin-top:6px}
+        #cv-loading-brand .cv-hint{font-size:14px;color:#94A3B8;margin-top:18px}
+        #unity-progress-bar-empty{width:320px;height:10px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;margin:0 auto}
+        #unity-progress-bar-full{height:100%;border-radius:6px;background:#22D3EE}
+      </style>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
       <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
       <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
+        <div id="cv-loading-brand">
+          <div class="cv-name">Muhamad Harun</div>
+          <div class="cv-role">Unity Developer · Interactive 3D CV</div>
+          <div class="cv-hint">Memuat kantor 3D… / Loading the 3D office…</div>
+        </div>
         <div id="unity-progress-bar-empty">
           <div id="unity-progress-bar-full"></div>
         </div>
@@ -87,9 +101,9 @@
       var buildUrl = "Build";
       var loaderUrl = buildUrl + "/WebGL.loader.js";
       var config = {
-        dataUrl: buildUrl + "/WebGL.data",
-        frameworkUrl: buildUrl + "/WebGL.framework.js",
-        codeUrl: buildUrl + "/WebGL.wasm",
+        dataUrl: buildUrl + "/WebGL.data.unityweb",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Muhharun",
         productName: "Portfolio_WebGL",
@@ -155,5 +169,10 @@
       document.body.appendChild(script);
 
     </script>
+  <noscript><div style="font-family:system-ui,sans-serif;color:#fff;background:#0F172A;padding:40px;text-align:center">
+      <h1>Muhamad Harun — Unity Developer</h1>
+      <p>Interactive 3D CV (AR, VR, WebGL, technical simulations). Aktifkan JavaScript/WebGL untuk menjelajahi kantor 3D-nya.</p>
+      <p>Email: harunkun15@gmail.com · WhatsApp: +62 813 6383 8119 · GitHub: muhharun15 · Batam, Indonesia</p>
+    </div></noscript>
   </body>
 </html>
