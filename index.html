@@ -6,6 +6,34 @@
     <title>Unity WebGL Player | Portfolio_WebGL</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #0F172A;
+      }
+      #unity-container,
+      #unity-container.unity-desktop,
+      #unity-container.unity-mobile {
+        position: fixed;
+        inset: 0;
+        left: 0;
+        top: 0;
+        transform: none;
+        width: 100vw;
+        height: 100vh;
+      }
+      #unity-canvas {
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+      }
+      #unity-footer {
+        display: none;
+      }
+    </style>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
