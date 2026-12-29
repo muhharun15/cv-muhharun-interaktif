@@ -41,8 +41,10 @@
         #cv-loading-brand .cv-name{font-size:40px;font-weight:700;letter-spacing:.5px}
         #cv-loading-brand .cv-role{font-size:19px;color:#22D3EE;margin-top:6px}
         #cv-loading-brand .cv-hint{font-size:14px;color:#94A3B8;margin-top:18px}
-        #unity-progress-bar-empty{width:320px;height:10px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;margin:0 auto}
-        #unity-progress-bar-full{height:100%;border-radius:6px;background:#22D3EE}
+        #unity-progress-bar-empty{width:320px;max-width:80vw;height:10px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;margin:0 auto}
+        #unity-progress-bar-full{width:0%;height:100%;margin:0;border-radius:6px;background:#22D3EE;transition:width .2s ease-out}
+        #cv-loading-percent{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;color:#94A3B8;text-align:center;margin-top:12px}
+        #unity-loading-bar{transition:opacity .35s ease}
       </style>
   </head>
   <body>
@@ -57,6 +59,7 @@
         <div id="unity-progress-bar-empty">
           <div id="unity-progress-bar-full"></div>
         </div>
+        <div id="cv-loading-percent">0% · Mengunduh… / Downloading…</div>
       </div>
       <div id="unity-warning"> </div>
       <div id="unity-footer">
@@ -71,6 +74,34 @@
       var canvas = document.querySelector("#unity-canvas");
       var loadingBar = document.querySelector("#unity-loading-bar");
       var progressBarFull = document.querySelector("#unity-progress-bar-full");
+      var loadingPercent = document.querySelector("#cv-loading-percent");
+
+      // Real Unity progress, shown monotonically: the bar never goes
+      // backwards, eases toward the reported value between Unity's
+      // coarse callbacks, and only reaches 100% once the instance
+      // promise resolves.
+      var progressTarget = 0;
+      var progressShown = 0;
+      var progressDone = false;
+      function renderProgress() {
+        progressBarFull.style.width = (100 * progressShown) + "%";
+        var stage = progressShown >= 0.9
+          ? "Menyiapkan kantor 3D… / Preparing the 3D office…"
+          : "Mengunduh… / Downloading…";
+        loadingPercent.textContent = Math.floor(100 * progressShown) + "% · " + stage;
+      }
+      var progressTimer = setInterval(function() {
+        if (progressShown < progressTarget) {
+          progressShown = Math.min(progressTarget,
+            progressShown + Math.max(0.004, (progressTarget - progressShown) * 0.25));
+          renderProgress();
+        }
+        if (progressDone && progressShown >= 1) {
+          clearInterval(progressTimer);
+          loadingBar.style.opacity = "0";
+          setTimeout(function() { loadingBar.style.display = "none"; }, 360);
+        }
+      }, 50);
       var fullscreenButton = document.querySelector("#unity-fullscreen-button");
       var warningBanner = document.querySelector("#unity-warning");
 
@@ -155,13 +186,15 @@
       script.src = loaderUrl;
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
-          progressBarFull.style.width = 100 * progress + "%";
+          progressTarget = Math.max(progressTarget, Math.min(progress, 0.99));
               }).then((unityInstance) => {
-                loadingBar.style.display = "none";
+                progressTarget = 1;
+                progressDone = true;
                 fullscreenButton.onclick = () => {
                   unityInstance.SetFullscreen(1);
                 };
               }).catch((message) => {
+                clearInterval(progressTimer);
                 alert(message);
               });
             };
