@@ -5,7 +5,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="description" content="Muhamad Harun — Unity Developer. Interactive 3D CV: AR, VR, WebGL, and technical simulations since 2017. Based in Batam, Indonesia.">
     <meta property="og:title" content="Muhamad Harun — Unity Developer · Interactive 3D CV">
-    <meta property="og:description" content="Jelajahi kantor 3D dan lihat demo AR/VR serta simulasi teknis yang saya bangun dengan Unity.">
+    <meta property="og:description" content="Explore the 3D office and see the AR/VR demos and technical simulations I built with Unity.">
     <meta property="og:type" content="website">
     <title>Muhamad Harun — Unity Developer · Interactive 3D CV</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
@@ -54,12 +54,12 @@
         <div id="cv-loading-brand">
           <div class="cv-name">Muhamad Harun</div>
           <div class="cv-role">Unity Developer · Interactive 3D CV</div>
-          <div class="cv-hint">Memuat kantor 3D… / Loading the 3D office…</div>
+          <div class="cv-hint">Loading the 3D office…</div>
         </div>
         <div id="unity-progress-bar-empty">
           <div id="unity-progress-bar-full"></div>
         </div>
-        <div id="cv-loading-percent">0% · Mengunduh… / Downloading…</div>
+        <div id="cv-loading-percent">0% · Downloading…</div>
       </div>
       <div id="unity-warning"> </div>
       <div id="unity-footer">
@@ -86,8 +86,8 @@
       function renderProgress() {
         progressBarFull.style.width = (100 * progressShown) + "%";
         var stage = progressShown >= 0.9
-          ? "Menyiapkan kantor 3D… / Preparing the 3D office…"
-          : "Mengunduh… / Downloading…";
+          ? "Preparing the 3D office…"
+          : "Downloading…";
         loadingPercent.textContent = Math.floor(100 * progressShown) + "% · " + stage;
       }
       var progressTimer = setInterval(function() {
@@ -204,7 +204,7 @@
     </script>
   <noscript><div style="font-family:system-ui,sans-serif;color:#fff;background:#0F172A;padding:40px;text-align:center">
       <h1>Muhamad Harun — Unity Developer</h1>
-      <p>Interactive 3D CV (AR, VR, WebGL, technical simulations). Aktifkan JavaScript/WebGL untuk menjelajahi kantor 3D-nya.</p>
+      <p>Interactive 3D CV (AR, VR, WebGL, technical simulations). Enable JavaScript/WebGL to explore the 3D office.</p>
       <p>Email: harunkun15@gmail.com · WhatsApp: +62 813 6383 8119 · GitHub: muhharun15 · Batam, Indonesia</p>
     </div></noscript>
   </body>
